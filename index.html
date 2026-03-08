@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ProjectHub — Manage all your dev projects from one place</title>
+  <meta name="description" content="Free, open-source desktop dashboard to manage projects, start servers, track tasks, and send prompts to Claude Code.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg: #ffffff;
+      --bg-alt: #f8fafc;
+      --text: #0f172a;
+      --text-secondary: #64748b;
+      --accent: #2563eb;
+      --accent-light: #eff6ff;
+      --accent-dark: #1d4ed8;
+      --green: #16a34a;
+      --border: #e2e8f0;
+      --radius: 12px;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.6;
+    }
+
+    /* Nav */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 20px 24px;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .logo span { color: var(--accent); }
+
+    .nav-links { display: flex; gap: 32px; align-items: center; }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 28px;
+      border-radius: 50px;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s;
+      cursor: pointer;
+      border: none;
+      font-family: inherit;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(37,99,235,0.3);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-dark);
+      box-shadow: 0 6px 20px rgba(37,99,235,0.4);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-alt);
+      border-color: #cbd5e1;
+    }
+
+    .btn-sm { padding: 8px 20px; font-size: 14px; }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      max-width: 800px;
+      margin: 60px auto 0;
+      padding: 0 24px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 16px;
+      background: var(--accent-light);
+      color: var(--accent);
+      border-radius: 50px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      font-size: 56px;
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -1.5px;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 .highlight {
+      background: linear-gradient(135deg, var(--accent), #7c3aed);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      font-size: 19px;
+      color: var(--text-secondary);
+      max-width: 560px;
+      margin: 0 auto 36px;
+      line-height: 1.7;
+    }
+
+    .hero-buttons { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+    .hero-buttons .btn svg { width: 18px; height: 18px; }
+
+    /* Screenshot */
+    .screenshot-wrapper {
+      max-width: 1000px;
+      margin: 60px auto 0;
+      padding: 0 24px;
+    }
+
+    .screenshot {
+      width: 100%;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.1), 0 1px 3px rgba(0,0,0,0.05);
+      background: var(--bg-alt);
+      min-height: 400px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-secondary);
+      font-size: 14px;
+      overflow: hidden;
+    }
+
+    .screenshot img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Features */
+    .features {
+      max-width: 1100px;
+      margin: 100px auto 0;
+      padding: 0 24px;
+    }
+
+    .features-header {
+      text-align: center;
+      margin-bottom: 56px;
+    }
+
+    .features-header h2 {
+      font-size: 36px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      letter-spacing: -0.5px;
+    }
+
+    .features-header p {
+      color: var(--text-secondary);
+      font-size: 17px;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .feature-card {
+      padding: 28px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      transition: all 0.2s;
+    }
+
+    .feature-card:hover {
+      border-color: #cbd5e1;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+      transform: translateY(-2px);
+    }
+
+    .feature-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      margin-bottom: 16px;
+    }
+
+    .fi-blue { background: var(--accent-light); }
+    .fi-green { background: #f0fdf4; }
+    .fi-purple { background: #faf5ff; }
+    .fi-orange { background: #fff7ed; }
+    .fi-red { background: #fef2f2; }
+    .fi-yellow { background: #fefce8; }
+
+    .feature-card h3 {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .feature-card p {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    /* How it works */
+    .how-it-works {
+      max-width: 800px;
+      margin: 100px auto 0;
+      padding: 0 24px;
+    }
+
+    .how-it-works h2 {
+      text-align: center;
+      font-size: 36px;
+      font-weight: 700;
+      margin-bottom: 48px;
+      letter-spacing: -0.5px;
+    }
+
+    .steps {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    .step {
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+    }
+
+    .step-number {
+      width: 40px;
+      height: 40px;
+      min-width: 40px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 16px;
+    }
+
+    .step h3 { font-size: 18px; font-weight: 600; margin-bottom: 6px; }
+
+    .step p { color: var(--text-secondary); font-size: 15px; }
+
+    .step code {
+      display: block;
+      background: #1e293b;
+      color: #e2e8f0;
+      padding: 14px 18px;
+      border-radius: 8px;
+      margin-top: 12px;
+      font-size: 14px;
+      font-family: 'SF Mono', 'Fira Code', monospace;
+      line-height: 1.7;
+      overflow-x: auto;
+    }
+
+    /* Requirement */
+    .requirement {
+      max-width: 700px;
+      margin: 80px auto 0;
+      padding: 28px 32px;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: var(--radius);
+      text-align: center;
+    }
+
+    .requirement h3 { font-size: 16px; font-weight: 600; margin-bottom: 8px; color: #92400e; }
+    .requirement p { font-size: 14px; color: #a16207; line-height: 1.6; }
+    .requirement a { color: #92400e; font-weight: 600; }
+
+    /* CTA */
+    .cta {
+      text-align: center;
+      max-width: 600px;
+      margin: 100px auto 0;
+      padding: 0 24px;
+    }
+
+    .cta h2 {
+      font-size: 36px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      letter-spacing: -0.5px;
+    }
+
+    .cta p {
+      color: var(--text-secondary);
+      font-size: 17px;
+      margin-bottom: 28px;
+    }
+
+    /* Footer */
+    footer {
+      max-width: 1100px;
+      margin: 100px auto 0;
+      padding: 32px 24px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    footer a { color: var(--text-secondary); text-decoration: none; }
+    footer a:hover { color: var(--text); }
+
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 36px; }
+      .features-grid { grid-template-columns: 1fr; }
+      .hero-buttons { flex-direction: column; align-items: center; }
+      .nav-links { gap: 16px; }
+      footer { flex-direction: column; gap: 12px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="/" class="logo">Project<span>Hub</span></a>
+    <div class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#how-it-works">Setup</a>
+      <a href="https://github.com/MartinSC9/ProjectHub" class="btn btn-sm btn-secondary">
+        <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path></svg>
+        GitHub
+      </a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="badge">Free &amp; Open Source</div>
+    <h1>All your projects.<br><span class="highlight">One dashboard.</span></h1>
+    <p>Manage servers, track tasks, fix bugs, and talk to Claude Code — all from a single local app. No cloud, no accounts, 100% yours.</p>
+    <div class="hero-buttons">
+      <a href="https://github.com/MartinSC9/ProjectHub" class="btn btn-primary">
+        <svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path></svg>
+        Download on GitHub
+      </a>
+      <a href="#how-it-works" class="btn btn-secondary">How to install</a>
+    </div>
+  </section>
+
+  <div class="screenshot-wrapper">
+    <div class="screenshot">
+      <img src="screenshot.png" alt="ProjectHub Dashboard" onerror="this.parentElement.textContent='Screenshot coming soon'" />
+    </div>
+  </div>
+
+  <section class="features" id="features">
+    <div class="features-header">
+      <h2>Everything you need</h2>
+      <p>A simple, powerful control center for developers.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon fi-blue">&#9654;</div>
+        <h3>Start &amp; Stop Servers</h3>
+        <p>One-click buttons to launch frontend, backend, and mobile dev servers. See live terminal output via WebSocket.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon fi-purple">&#10024;</div>
+        <h3>Claude Code Integration</h3>
+        <p>Send prompts to Claude directly from the dashboard. Responses stream in real-time. Fix bugs, add features, ask questions.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon fi-green">&#9745;</div>
+        <h3>Task Tracking</h3>
+        <p>Add, complete, and remove tasks per project. Simple checkbox-based workflow, no overengineering.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon fi-red">&#128027;</div>
+        <h3>Bug Tracking</h3>
+        <p>Log bugs with severity levels (low, medium, high). Keep track of what needs fixing across all your projects.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon fi-yellow">&#11088;</div>
+        <h3>Favorites &amp; Filters</h3>
+        <p>Star your most important projects. Filter by status, favorites, or search by name. Favorites always show first.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon fi-orange">&#127763;</div>
+        <h3>Dark &amp; Light Mode</h3>
+        <p>Toggle between themes with one click. Your preference is saved and persists across sessions.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="how-it-works" id="how-it-works">
+    <h2>Get started in 3 steps</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-number">1</div>
+        <div>
+          <h3>Install Claude Code</h3>
+          <p>You need an active Claude subscription and the CLI tool installed globally.</p>
+          <code>npm install -g @anthropic-ai/claude-code</code>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-number">2</div>
+        <div>
+          <h3>Clone &amp; install ProjectHub</h3>
+          <p>Download the repo and install dependencies.</p>
+          <code>git clone https://github.com/MartinSC9/ProjectHub.git<br>cd ProjectHub<br>npm install</code>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-number">3</div>
+        <div>
+          <h3>Run it</h3>
+          <p>Choose how you want to use it:</p>
+          <code>npm start&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;# web app at localhost:4000<br>npm run electron&nbsp;&nbsp;# desktop app</code>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="requirement">
+    <h3>Requires Claude Code CLI</h3>
+    <p>The AI prompt feature requires <a href="https://claude.ai" target="_blank">Claude</a> with an active subscription and the <a href="https://docs.anthropic.com/en/docs/claude-code" target="_blank">Claude Code CLI</a> installed. The rest of the app works without it.</p>
+  </div>
+
+  <section class="cta">
+    <h2>Start managing your projects</h2>
+    <p>Free, local, open source. No signup, no cloud, no telemetry.</p>
+    <a href="https://github.com/MartinSC9/ProjectHub" class="btn btn-primary">
+      <svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path></svg>
+      Get ProjectHub
+    </a>
+  </section>
+
+  <footer>
+    <span>ProjectHub &mdash; Built by <a href="https://github.com/MartinSC9" target="_blank">MartinSC9</a></span>
+    <div style="display:flex;gap:20px">
+      <a href="https://github.com/MartinSC9/ProjectHub">Source Code</a>
+      <a href="https://github.com/MartinSC9/ProjectHub/issues">Report Bug</a>
+    </div>
+  </footer>
+
+</body>
+</html>
