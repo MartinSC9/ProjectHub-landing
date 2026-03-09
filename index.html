@@ -440,46 +440,57 @@
   </section>
 
   <section class="how-it-works" id="how-it-works">
-    <h2>Get started in 3 steps</h2>
+    <h2>Get started in 4 steps</h2>
     <div class="steps">
       <div class="step">
         <div class="step-number">1</div>
         <div>
-          <h3>Install Claude Code</h3>
-          <p>You need an active Claude subscription and the CLI tool installed globally.</p>
-          <code>npm install -g @anthropic-ai/claude-code</code>
+          <h3>Install Node.js</h3>
+          <p>Download and install Node.js (version 18 or higher). This is required for ProjectHub to work.</p>
+          <code><a href="https://nodejs.org/" target="_blank" style="color:#7dd3fc;text-decoration:none">https://nodejs.org</a> &rarr; Download LTS &rarr; Install &rarr; Next, Next, Finish</code>
         </div>
       </div>
       <div class="step">
         <div class="step-number">2</div>
         <div>
-          <h3>Clone &amp; install ProjectHub</h3>
-          <p>Download the repo and install dependencies.</p>
-          <code>git clone https://github.com/MartinSC9/ProjectHub.git<br>cd ProjectHub<br>npm install</code>
+          <h3>Install Claude Code CLI</h3>
+          <p>Open a terminal (PowerShell or Command Prompt) and run this command. You need an active <a href="https://claude.ai" target="_blank" style="color:var(--accent)">Claude subscription</a>.</p>
+          <code>npm install -g @anthropic-ai/claude-code</code>
         </div>
       </div>
       <div class="step">
         <div class="step-number">3</div>
         <div>
-          <h3>Run it</h3>
-          <p>Choose how you want to use it:</p>
-          <code>npm start&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;# web app at localhost:4000<br>npm run electron&nbsp;&nbsp;# desktop app</code>
+          <h3>Download &amp; install ProjectHub</h3>
+          <p>Download the installer from GitHub Releases, run it, and follow the setup wizard.</p>
+          <a href="https://github.com/MartinSC9/ProjectHub/releases" class="btn btn-primary" style="margin-top:12px">
+            Download ProjectHub Setup (.exe)
+          </a>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-number">4</div>
+        <div>
+          <h3>Open &amp; configure your projects</h3>
+          <p>Launch ProjectHub from the Start menu. Edit <strong>projects.json</strong> in the install folder to add your own projects, or use Claude Code to configure them automatically:</p>
+          <code>cd your-project-folder<br>claude<br>&gt; "Read projects.json and update it with my projects"</code>
         </div>
       </div>
     </div>
   </section>
 
   <div class="requirement">
-    <h3>Requires Claude Code CLI</h3>
-    <p>The AI prompt feature requires <a href="https://claude.ai" target="_blank">Claude</a> with an active subscription and the <a href="https://docs.anthropic.com/en/docs/claude-code" target="_blank">Claude Code CLI</a> installed. The rest of the app works without it.</p>
+    <h3>Requirements</h3>
+    <p><strong>Node.js 18+</strong> &mdash; <a href="https://nodejs.org" target="_blank">Download here</a><br>
+    <strong>Claude Code CLI</strong> &mdash; Requires an active <a href="https://claude.ai" target="_blank">Claude subscription</a> (<a href="https://docs.anthropic.com/en/docs/claude-code" target="_blank">Install guide</a>)<br>
+    <strong>Windows 10/11</strong> &mdash; 64-bit</p>
   </div>
 
   <section class="cta">
     <h2>Start managing your projects</h2>
     <p>Free, local, open source. No signup, no cloud, no telemetry.</p>
-    <a href="https://github.com/MartinSC9/ProjectHub" class="btn btn-primary">
-      <svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path></svg>
-      Get ProjectHub
+    <a href="https://github.com/MartinSC9/ProjectHub/releases" class="btn btn-primary">
+      Download ProjectHub
     </a>
   </section>
 
